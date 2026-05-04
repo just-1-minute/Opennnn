@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06-05-2007 | System Analysis</title>
+    <style>
+        body { background-color: #0d1117; font-family: 'Courier New', Courier, monospace; color: #58a6ff; text-align: center; padding: 20px; }
+        .data-container { border: 1px solid #30363d; background: #161b22; padding: 20px; border-radius: 12px; max-width: 400px; margin: 0 auto; text-align: left; }
+        .moon-box { text-align: center; margin: 20px 0; }
+        .moon-img { width: 100px; filter: drop-shadow(0 0 10px #fff); }
+        .tag { color: #8b949e; font-size: 13px; }
+        .highlight { color: #f0883e; }
+        #btn-calc { background: #238636; color: white; border: none; padding: 12px 20px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        #loader { display: none; margin: 20px 0; font-size: 14px; color: #79c0ff; }
+        #output { display: none; margin-top: 20px; padding: 15px; border-top: 1px solid #30363d; color: #aff5b4; }
+    </style>
+</head>
+<body>
+
+<div class="data-container">
+    <h2 style="margin-top: 0;"># Time_Stamp: 06.05.2007</h2>
+    
+    <div class="moon-box">
+        <img src="https://www.moonglow.com/wp-content/uploads/2018/01/Waning-Gibbous-1.png" class="moon-img">
+        <p class="tag">Phase: Waning Gibbous (89%)</p>
+    </div>
+
+    <div class="tag">
+        > Day_of_Week: <span class="highlight">Sunday</span><br>
+        > Cycle_Type: Weekend Arrival<br>
+        > Heart_Beats_Est: ~700,000,000<br>
+        > Earth_Travel_KM: 17.8 Billion<br>
+    </div>
+
+    <hr style="border: 0.5px solid #30363d; margin: 20px 0;">
+
+    <div class="tag" style="margin-bottom: 10px;">Contextual Environment:</div>
+    <span class="highlight">#iPhone_Gen1</span> &nbsp; <span class="highlight">#SpiderMan3</span> &nbsp; <span class="highlight">#2007_Era</span>
+
+    <button id="btn-calc" onclick="runAnalysis()">Run Probability Analysis</button>
+
+    <div id="loader">Calculating trajectory...</div>
+
+    <div id="output">
+        <strong>[SUCCESS]</strong><br><br>
+        Probability of 19 years of excellence: 100%<br>
+        Outcome: The world is significantly better since 06.05.2007.<br>
+        <br>
+        <em>Stay vibrant. Stay unique.</em>
+    </div>
+</div>
+
+<script>
+    function runAnalysis() {
+        document.getElementById("btn-calc").style.display = "none";
+        document.getElementById("loader").style.display = "block";
+        
+        setTimeout(() => {
+            document.getElementById("loader").innerText = "Analyzing heartbeats...";
+        }, 1000);
+
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("output").style.display = "block";
+        }, 2500);
+    }
+</script>
+
+</body>
+          </html>
