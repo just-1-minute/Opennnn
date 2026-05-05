@@ -3,69 +3,277 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>06-05-2007 | System Analysis</title>
+    <title>19 Years of Brilliance (Mostly)</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
     <style>
-        body { background-color: #0d1117; font-family: 'Courier New', Courier, monospace; color: #58a6ff; text-align: center; padding: 20px; }
-        .data-container { border: 1px solid #30363d; background: #161b22; padding: 20px; border-radius: 12px; max-width: 400px; margin: 0 auto; text-align: left; }
-        .moon-box { text-align: center; margin: 20px 0; }
-        .moon-img { width: 100px; filter: drop-shadow(0 0 10px #fff); }
-        .tag { color: #8b949e; font-size: 13px; }
-        .highlight { color: #f0883e; }
-        #btn-calc { background: #238636; color: white; border: none; padding: 12px 20px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 20px; }
-        #loader { display: none; margin: 20px 0; font-size: 14px; color: #79c0ff; }
-        #output { display: none; margin-top: 20px; padding: 15px; border-top: 1px solid #30363d; color: #aff5b4; }
+        :root {
+            --midnight: #0a0e1a;
+            --gold: #d4af37;
+            --champagne: #f7e7ce;
+            --white: rgba(255, 255, 255, 0.9);
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
+            --roast: #ff4d4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--midnight);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #1a233a 0%, #0a0e1a 100%);
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: clamp(2rem, 8vw, 5rem);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: var(--champagne);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        #timer-display {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 6vw, 3.5rem);
+            color: var(--white);
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .timer-segment {
+            display: flex;
+            flex-direction: column;
+            min-width: 80px;
+        }
+
+        .timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            margin-top: 8px;
+        }
+
+        .badge-19 {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 2px;
+            animation: pulse-glow 2.5s infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .reveal-section {
+            width: 100%;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .poem-box {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            line-height: 1.8;
+            padding: 2rem;
+            color: var(--champagne);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .honesty-box {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            color: var(--white);
+            line-height: 2;
+            text-align: center;
+        }
+
+        .honesty-box span {
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .data-viz {
+            margin-top: 40px;
+        }
+
+        .progress-container {
+            height: 6px;
+            width: 100%;
+            background: var(--border);
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #ff4d4d);
+            width: 0%;
+        }
     </style>
 </head>
 <body>
 
-<div class="data-container">
-    <h2 style="margin-top: 0;"># Time_Stamp: 06.05.2007</h2>
-    
-    <div class="moon-box">
-        <img src="https://www.moonglow.com/wp-content/uploads/2018/01/Waning-Gibbous-1.png" class="moon-img">
-        <p class="tag">Phase: Waning Gibbous (89%)</p>
-    </div>
+    <div id="bg-canvas"></div>
 
-    <div class="tag">
-        > Day_of_Week: <span class="highlight">Sunday</span><br>
-        > Cycle_Type: Weekend Arrival<br>
-        > Heart_Beats_Est: ~700,000,000<br>
-        > Earth_Travel_KM: 17.8 Billion<br>
-    </div>
+    <main class="container">
+        <div class="glass-card" id="hero-card">
+            <div class="badge-19">EST. 2007</div>
+            <h1>Level 19 Unlocked</h1>
+            <p class="subtitle">Surviving this long despite the odds:</p>
+            
+            <div id="timer-display"></div>
+        </div>
 
-    <hr style="border: 0.5px solid #30363d; margin: 20px 0;">
+        <section class="reveal-section" id="poem-reveal">
+            <div class="glass-card">
+                <h2 style="font-family: 'Playfair Display'; margin-bottom: 1.5rem; color: var(--gold);">The Official Verdict</h2>
+                
+                <div class="poem-box">
+                    Born in the spring bloom,<br>
+                    May light guide your way.<br>
+                    May joy fill your soul,<br>
+                    May peace help you stay.<br>
+                    May bold dreams take flight,<br>
+                    May love hold you tight.
+                </div>
 
-    <div class="tag" style="margin-bottom: 10px;">Contextual Environment:</div>
-    <span class="highlight">#iPhone_Gen1</span> &nbsp; <span class="highlight">#SpiderMan3</span> &nbsp; <span class="highlight">#2007_Era</span>
+                <h3 style="font-size: 0.8rem; letter-spacing: 4px; color: var(--roast); margin-bottom: 1.5rem;">REALITY CHECK</h3>
+                
+                <div class="honesty-box">
+                    <span class="roast-line">May you actually act your age for once.</span>
+                    <span class="roast-line">May your bank account survive your delusions of grandeur.</span>
+                    <span class="roast-line">May your one remaining brain cell have a great day.</span>
+                </div>
+                
+                <div class="data-viz">
+                    <div class="progress-container">
+                        <div id="progress-bar"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; opacity: 0.5; letter-spacing: 1px;">SASS LEVELS: CRITICAL</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <button id="btn-calc" onclick="runAnalysis()">Run Probability Analysis</button>
+    <script>
+        const START_DATE = new Date("May 4, 2026 00:00:00").getTime();
+        const timerDisplay = document.getElementById('timer-display');
 
-    <div id="loader">Calculating trajectory...</div>
+        function updateCountUp() {
+            const now = new Date().getTime();
+            const diff = now - START_DATE;
 
-    <div id="output">
-        <strong>[SUCCESS]</strong><br><br>
-        Probability of 19 years of excellence: 100%<br>
-        Outcome: The world is significantly better since 06.05.2007.<br>
-        <br>
-        <em>Stay vibrant. Stay unique.</em>
-    </div>
-</div>
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-<script>
-    function runAnalysis() {
-        document.getElementById("btn-calc").style.display = "none";
-        document.getElementById("loader").style.display = "block";
-        
-        setTimeout(() => {
-            document.getElementById("loader").innerText = "Analyzing heartbeats...";
-        }, 1000);
+            timerDisplay.innerHTML = `
+                <div class="timer-segment">${days}<span class="timer-label">Days</span></div>
+                <div class="timer-segment">${hours}<span class="timer-label">Hrs</span></div>
+                <div class="timer-segment">${mins}<span class="timer-label">Min</span></div>
+                <div class="timer-segment">${secs}<span class="timer-label">Sec</span></div>
+            `;
+            requestAnimationFrame(updateCountUp);
+        }
 
-        setTimeout(() => {
-            document.getElementById("loader").style.display = "none";
-            document.getElementById("output").style.display = "block";
-        }, 2500);
-    }
-</script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.getElementById('bg-canvas').style.setProperty('--mouse-x', `${x}%`);
+            document.getElementById('bg-canvas').style.setProperty('--mouse-y', `${y}%`);
+        });
 
+        function triggerConfetti() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#d4af37', '#ffffff', '#ff4d4d'] });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.to(entry.target, { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" });
+                    gsap.to("#progress-bar", { width: "100%", duration: 4, ease: "power2.inOut" });
+                    gsap.to(".roast-line", { 
+                        opacity: 1, 
+                        x: 0, 
+                        duration: 1, 
+                        stagger: 0.5, 
+                        delay: 0.5,
+                        ease: "back.out(1.7)" 
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        observer.observe(document.getElementById('poem-reveal'));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            gsap.from("#hero-card", { opacity: 0, scale: 0.95, y: 30, duration: 1.5, ease: "expo.out" });
+            updateCountUp();
+            setTimeout(triggerConfetti, 500);
+        });
+    </script>
 </body>
-          </html>
+    </html>
